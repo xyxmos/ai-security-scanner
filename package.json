@@ -1,0 +1,46 @@
+{
+  "name": "ai-security-scanner",
+  "version": "1.0.0",
+  "description": "AI-powered security scanner with intrusion detection",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "web": "node src/web/server.js",
+    "scan": "node src/cli/scanner.js",
+    "monitor": "node src/services/monitor.js"
+  },
+  "keywords": [
+    "security",
+    "scanner",
+    "intrusion-detection",
+    "ai",
+    "ids"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.14.2",
+    "node-nmap": "^4.0.0",
+    "ip": "^1.1.8",
+    "chalk": "^5.3.0",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1",
+    "winston": "^3.11.0",
+    "socket.io": "^4.6.0",
+    "axios": "^1.6.2",
+    "node-schedule": "^2.1.1",
+    "lowdb": "^6.1.1",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "geoip-lite": "^1.4.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.env.example
+.git
+.gitignore
+README.md
+使用说明.md
+*.md
+logs
+data
+.DS_Store
+deploy.sh
+deploy.bat
+start.bat

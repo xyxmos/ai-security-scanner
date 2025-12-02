@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  ai-security-scanner:
+    build: .
+    container_name: ai-security-scanner
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - WEB_PORT=8080
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    networks:
+      - security-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  security-network:
+    driver: bridge

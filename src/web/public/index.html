@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Security Scanner - 智能安全监控系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>🛡️ AI Security Scanner</h1>
+            <p class="subtitle">智能安全扫描与入侵检测系统</p>
+            <div class="status-bar">
+                <span id="status-indicator" class="status-indicator active">●</span>
+                <span id="status-text">系统运行中</span>
+                <span class="separator">|</span>
+                <span>运行时间: <span id="uptime">--</span></span>
+            </div>
+        </header>
+
+        <!-- 统计卡片 -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-label">分析数据包</div>
+                    <div class="stat-value" id="packets-analyzed">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚨</div>
+                <div class="stat-content">
+                    <div class="stat-label">检测威胁</div>
+                    <div class="stat-value" id="threats-detected">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-content">
+                    <div class="stat-label">活跃告警</div>
+                    <div class="stat-value" id="active-alerts">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💻</div>
+                <div class="stat-content">
+                    <div class="stat-label">CPU使用率</div>
+                    <div class="stat-value" id="cpu-usage">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主要内容区 -->
+        <div class="main-content">
+            <!-- 左侧面板 -->
+            <div class="left-panel">
+                <!-- 扫描控制 -->
+                <div class="panel">
+                    <h2>🔍 网络扫描</h2>
+                    <div class="scan-form">
+                        <input type="text" id="scan-target" placeholder="输入IP或IP段 (例: 192.168.1.0/24)" value="192.168.1.1">
+                        <select id="scan-type">
+                            <option value="quick">快速扫描</option>
+                            <option value="range">范围扫描</option>
+                            <option value="full">全端口扫描</option>
+                        </select>
+                        <button id="scan-btn" class="btn-primary">开始扫描</button>
+                    </div>
+                    <div id="scan-result" class="scan-result"></div>
+                </div>
+
+                <!-- 系统监控 -->
+                <div class="panel">
+                    <h2>📈 系统监控</h2>
+                    <div class="monitor-grid">
+                        <div class="monitor-item">
+                            <span>内存使用:</span>
+                            <div class="progress-bar">
+                                <div id="memory-bar" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="memory-text">0%</span>
+                        </div>
+                        <div class="monitor-item">
+                            <span>CPU使用:</span>
+                            <div class="progress-bar">
+                                <div id="cpu-bar" class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span id="cpu-text">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧面板 -->
+            <div class="right-panel">
+                <!-- 实时告警 -->
+                <div class="panel">
+                    <h2>🚨 实时告警</h2>
+                    <div id="alerts-container" class="alerts-container">
+                        <div class="empty-state">暂无告警</div>
+                    </div>
+                </div>
+
+                <!-- 威胁统计 -->
+                <div class="panel">
+                    <h2>📊 威胁统计</h2>
+                    <div id="threat-stats" class="threat-stats">
+                        <div class="threat-type">
+                            <span>端口扫描:</span>
+                            <span id="threat-port-scan">0</span>
+                        </div>
+                        <div class="threat-type">
+                            <span>SQL注入:</span>
+                            <span id="threat-sql">0</span>
+                        </div>
+                        <div class="threat-type">
+                            <span>DDoS:</span>
+                            <span id="threat-ddos">0</span>
+                        </div>
+                        <div class="threat-type">
+                            <span>暴力破解:</span>
+                            <span id="threat-brute">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 活动日志 -->
+        <div class="panel">
+            <h2>📝 活动日志</h2>
+            <div id="activity-log" class="activity-log"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
